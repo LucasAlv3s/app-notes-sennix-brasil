@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Handlee&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #2f363e; min-height: 100vh; color: white; overflow-x: hidden; }
+
+.container { padding: 20px; max-width: 1400px; margin: 0 auto; }
+
+/* Estilo do Título */
+.app-header { text-align: center; margin-bottom: 30px; }
+.app-header h1 { font-size: 2.5rem; color: #f7e98d; text-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.app-header p { font-size: 0.9rem; opacity: 0.5; letter-spacing: 1px; }
+
+/* Barra de Busca */
+.search-container {
+    display: flex; flex-wrap: wrap; gap: 15px;
+    background: rgba(255, 255, 255, 0.05); padding: 15px;
+    border-radius: 12px; align-items: center; margin-bottom: 30px;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.search-inputs, .search-actions { display: flex; gap: 10px; flex: 1; min-width: 250px; }
+.search-container input, #clear-filter {
+    padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2); color: white; outline: none; width: 100%;
+}
+#clear-filter { cursor: pointer; width: auto; white-space: nowrap; transition: 0.3s; }
+#clear-filter:hover { background: rgba(255, 255, 255, 0.2); }
+#note-counter { font-size: 0.8rem; opacity: 0.6; margin-left: auto; }
+
+/* Grid de Notas */
+.notes {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px; justify-items: center;
+}
+.note, #create { width: 100%; max-width: 350px; aspect-ratio: 1 / 1; position: relative; border-radius: 4px; }
+
+.note {
+    background: #f7e98d; padding: 45px 20px 35px; color: #333;
+    display: flex; flex-direction: column; animation: spawn 0.3s ease-out;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); transition: 0.3s;
+}
+.note-text { flex: 1; font-family: "Handlee", cursive; font-size: 1.1rem; outline: none; overflow-y: auto; }
+.date-tag { position: absolute; bottom: 8px; right: 15px; font-size: 0.7rem; opacity: 0.5; }
+
+.delete-note {
+    position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; color: rgba(0, 0, 0, 0.2); border-radius: 50%; opacity: 0; transition: 0.3s;
+}
+.note:hover .delete-note { opacity: 1; }
+.delete-note:hover { background: rgba(255, 0, 0, 0.1); color: #ff4757; }
+
+#create {
+    background: rgba(255, 255, 255, 0.05); border: 2px dashed rgba(255, 255, 255, 0.2);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 4rem; cursor: pointer; color: white; transition: 0.3s;
+}
+#create:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+
+@keyframes spawn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 600px) { .search-inputs, .search-actions { flex-basis: 100%; } }
